@@ -9,7 +9,7 @@ description = "Gere e valide o PIX copia e cola (BR Code) em Python, sem dependÃ
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "clauwebmartins" }]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 keywords = ["pix", "brcode", "qrcode", "pagamento", "brasil", "emv", "cnpj", "cpf"]
 classifiers = [
     "Programming Language :: Python :: 3",
