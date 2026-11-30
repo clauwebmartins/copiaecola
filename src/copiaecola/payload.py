@@ -19,15 +19,38 @@ Amount = Union[str, int, float, Decimal]
 
 @dataclass(frozen=True)
 class PixInfo:
-    """Dados lidos de um código PIX."""
+    """Dados lidos de um código PIX.
 
-    key: str
+    Num PIX estático vem ``key``; num PIX dinâmico vem ``url`` (o endereço
+    onde o banco busca os dados da cobrança) e ``key`` fica ``None``.
+    """
+
+    key: Optional[str]
     name: str
     city: str
     amount: Optional[Decimal] = None
     txid: Optional[str] = None
     description: Optional[str] = None
     unique: bool = False
+    url: Optional[str] = None
+
+    @property
+    def is_dynamic(self) -> bool:
+        return self.url is not None
+
+    def to_dict(self) -> dict:
+        """Dados em formato simples (valor como texto), prontos para JSON."""
+        return {
+            "tipo": "dinamico" if self.is_dynamic else "estatico",
+            "chave": self.key,
+            "url": self.url,
+            "nome": self.name,
+            "cidade": self.city,
+            "valor": f"{self.amount:.2f}" if self.amount is not None else None,
+            "txid": self.txid,
+            "descricao": self.description,
+            "uso_unico": self.unique,
+        }
 
 
 def _clean_text(text: str, field: str, max_len: int) -> str:
@@ -129,9 +152,9 @@ def parse_payload(code: str) -> PixInfo:
     account = parse_tlv(fields["26"])
     if account.get("00", "").lower() != PIX_GUI:
         raise InvalidPayloadError("O campo 26 não é de PIX (br.gov.bcb.pix)")
-    if "01" not in account:
+    if "01" not in account and "25" not in account:
         raise InvalidPayloadError(
-            "Este código não traz a chave PIX (pode ser um PIX dinâmico, com URL)"
+            "Este código não traz nem chave PIX (campo 01) nem URL de PIX dinâmico (campo 25)"
         )
 
     extra = parse_tlv(fields["62"]) if "62" in fields else {}
@@ -145,7 +168,8 @@ def parse_payload(code: str) -> PixInfo:
             raise InvalidPayloadError(f"Valor inválido no código: {fields['54']!r}") from None
 
     return PixInfo(
-        key=account["01"],
+        key=account.get("01"),
+        url=account.get("25"),
         name=fields.get("59", ""),
         city=fields.get("60", ""),
         amount=amount,

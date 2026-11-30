@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from typing import List, Optional
 
@@ -39,7 +40,14 @@ def _cmd_gerar(args: argparse.Namespace) -> int:
 
 def _cmd_ler(args: argparse.Namespace) -> int:
     info = parse_payload(args.codigo)
-    print(f"Chave:     {info.key}")
+    if args.json:
+        print(json.dumps(info.to_dict(), ensure_ascii=False, indent=2))
+        return 0
+    print(f"Tipo:      {'dinâmico' if info.is_dynamic else 'estático'}")
+    if info.key:
+        print(f"Chave:     {info.key}")
+    if info.url:
+        print(f"URL:       {info.url}")
     print(f"Nome:      {info.name}")
     print(f"Cidade:    {info.city}")
     print(f"Valor:     {info.amount if info.amount is not None else '(quem paga digita)'}")
@@ -76,6 +84,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     ler = sub.add_parser("ler", help="lê e confere um PIX copia e cola")
     ler.add_argument("codigo", help="o código copia e cola (entre aspas)")
+    ler.add_argument("--json", action="store_true", help="mostra o resultado em JSON")
     ler.set_defaults(func=_cmd_ler)
 
     chave = sub.add_parser("chave", help="identifica e valida uma chave PIX")

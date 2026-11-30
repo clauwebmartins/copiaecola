@@ -4,6 +4,19 @@ Todas as mudanças relevantes deste projeto ficam registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e o projeto usa [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## [0.2.0] - 2026-11-30
+
+### Adicionado
+
+- `parse_payload` agora lê **PIX dinâmico** (campo 26 com URL no subcampo 25), em vez de dar erro. O resultado traz `url` e a propriedade `is_dynamic`.
+- `PixInfo.to_dict()`: devolve os dados em formato simples, prontos para JSON.
+- `copiaecola ler --json`: mostra o resultado em JSON, para usar em outros programas.
+- `copiaecola ler` agora mostra se o PIX é estático ou dinâmico.
+
+### Alterado
+
+- `PixInfo.key` pode ser `None` (no PIX dinâmico não há chave no código).
+
 ## [0.1.0] - 2026-11-30
 
 Primeira versão.
@@ -16,4 +29,5 @@ Primeira versão.
 - Comando de terminal `copiaecola` com `gerar`, `ler` e `chave`.
 - Geração opcional de QR Code com `pip install "copiaecola[qr]"`.
 
+[0.2.0]: https://github.com/clauwebmartins/copiaecola/releases/tag/v0.2.0
 [0.1.0]: https://github.com/clauwebmartins/copiaecola/releases/tag/v0.1.0

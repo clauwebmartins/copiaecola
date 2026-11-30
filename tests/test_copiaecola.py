@@ -17,6 +17,23 @@ from copiaecola import (  # noqa: E402
     parse_payload,
 )
 from copiaecola.cli import main  # noqa: E402
+from copiaecola.emv import tlv  # noqa: E402
+
+import contextlib  # noqa: E402
+import io  # noqa: E402
+import json  # noqa: E402
+
+
+def make_dynamic(url="pix.example.com/qr/v2/cobv/9d36b84f", amount=None):
+    """Monta um PIX dinâmico (campo 26 com URL no subcampo 25)."""
+    body = tlv("00", "01") + tlv("01", "12")
+    body += tlv("26", tlv("00", "br.gov.bcb.pix") + tlv("25", url))
+    body += tlv("52", "0000") + tlv("53", "986")
+    if amount:
+        body += tlv("54", amount)
+    body += tlv("58", "BR") + tlv("59", "Loja Exemplo") + tlv("60", "Curitiba")
+    body += tlv("62", tlv("05", "***")) + "6304"
+    return body + crc16(body)
 
 # Exemplo do Manual de Padrões para Iniciação do Pix (Banco Central).
 BCB_EXAMPLE = (
@@ -138,7 +155,49 @@ class TestParse(unittest.TestCase):
             self.assertFalse(is_valid_payload(bad), bad)
 
 
+class TestDynamic(unittest.TestCase):
+    def test_parse_dynamic(self):
+        info = parse_payload(make_dynamic(amount="15.00"))
+        self.assertTrue(info.is_dynamic)
+        self.assertIsNone(info.key)
+        self.assertEqual(info.url, "pix.example.com/qr/v2/cobv/9d36b84f")
+        self.assertEqual(info.amount, Decimal("15.00"))
+        self.assertTrue(info.unique)
+
+    def test_static_is_not_dynamic(self):
+        info = parse_payload(BCB_EXAMPLE)
+        self.assertFalse(info.is_dynamic)
+        self.assertIsNone(info.url)
+
+    def test_neither_key_nor_url(self):
+        body = tlv("00", "01") + tlv("26", tlv("00", "br.gov.bcb.pix"))
+        body += tlv("58", "BR") + "6304"
+        with self.assertRaises(InvalidPayloadError):
+            parse_payload(body + crc16(body))
+
+    def test_to_dict(self):
+        data = parse_payload(make_dynamic(amount="15.00")).to_dict()
+        self.assertEqual(data["tipo"], "dinamico")
+        self.assertEqual(data["valor"], "15.00")
+        self.assertIsNone(data["chave"])
+
+
 class TestCli(unittest.TestCase):
+    def test_ler_json(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(main(["ler", "--json", BCB_EXAMPLE]), 0)
+        data = json.loads(out.getvalue())
+        self.assertEqual(data["tipo"], "estatico")
+        self.assertEqual(data["chave"], "123e4567-e12b-12d1-a456-426655440000")
+        self.assertIsNone(data["valor"])
+
+    def test_ler_dynamic(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(main(["ler", make_dynamic()]), 0)
+        self.assertIn("URL:", out.getvalue())
+
     def test_commands_return_codes(self):
         self.assertEqual(main(["chave", "529.982.247-25"]), 0)
         self.assertEqual(main(["ler", BCB_EXAMPLE]), 0)

@@ -6,7 +6,7 @@
 Gere e valide o **PIX copia e cola** (BR Code) em Python, **sem dependências**.
 
 - Gera o código PIX estático com chave, nome, cidade, valor, txid e descrição
-- Lê um código copia e cola e confere o CRC
+- Lê um código copia e cola (estático ou **dinâmico**) e confere o CRC
 - Valida chaves PIX: CPF, CNPJ (inclusive o **novo CNPJ alfanumérico**), e-mail, telefone e chave aleatória
 - Linha de comando pronta (`copiaecola gerar`, `copiaecola ler`, `copiaecola chave`)
 - QR Code opcional (`pip install "copiaecola[qr]"`)
@@ -53,6 +53,7 @@ normalize_key("12.ABC.345/01DE-35")   # ('cnpj', '12ABC34501DE35')
 copiaecola gerar --chave contato@loja.com.br --nome "Loja da Maria" --cidade "Sao Paulo" --valor 49.90
 copiaecola gerar --chave contato@loja.com.br --nome "Loja" --cidade "Recife" --qr pix.png
 copiaecola ler "00020126...6304ABCD"
+copiaecola ler --json "00020126...6304ABCD"
 copiaecola chave "+55 (11) 91234-5678"
 ```
 

@@ -4,7 +4,7 @@ from .emv import InvalidPayloadError, crc16
 from .keys import InvalidKeyError, is_valid_key, key_type, normalize_key
 from .payload import PixInfo, build_payload, is_valid_payload, parse_payload
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "InvalidKeyError",
