@@ -1,5 +1,8 @@
 # copiaecola
 
+[![testes](https://github.com/clauwebmartins/copiaecola/actions/workflows/tests.yml/badge.svg)](https://github.com/clauwebmartins/copiaecola/actions/workflows/tests.yml)
+[![licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)](LICENSE)
+
 Gere e valide o **PIX copia e cola** (BR Code) em Python, **sem dependências**.
 
 - Gera o código PIX estático com chave, nome, cidade, valor, txid e descrição
