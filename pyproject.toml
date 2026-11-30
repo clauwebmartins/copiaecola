@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "copiaecola"
+version = "0.1.0"
+description = "Gere e valide o PIX copia e cola (BR Code) em Python, sem dependências."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "clauwebmartins" }]
+requires-python = ">=3.8"
+keywords = ["pix", "brcode", "qrcode", "pagamento", "brasil", "emv", "cnpj", "cpf"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Natural Language :: Portuguese (Brazilian)",
+    "Topic :: Office/Business :: Financial",
+]
+
+[project.optional-dependencies]
+qr = ["qrcode[pil]>=7"]
+
+[project.scripts]
+copiaecola = "copiaecola.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/clauwebmartins/copiaecola"
+Issues = "https://github.com/clauwebmartins/copiaecola/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
