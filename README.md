@@ -1,5 +1,7 @@
 # copiaecola
 
+[![PyPI](https://img.shields.io/pypi/v/copiaecola.svg)](https://pypi.org/project/copiaecola/)
+[![Python](https://img.shields.io/badge/python-3.10%20a%203.14-blue.svg)](https://pypi.org/project/copiaecola/)
 [![testes](https://github.com/clauwebmartins/copiaecola/actions/workflows/tests.yml/badge.svg)](https://github.com/clauwebmartins/copiaecola/actions/workflows/tests.yml)
 [![licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)](LICENSE)
 
@@ -56,6 +58,21 @@ copiaecola ler "00020126...6304ABCD"
 copiaecola ler --json "00020126...6304ABCD"
 copiaecola chave "+55 (11) 91234-5678"
 ```
+
+Exemplo de saída do `ler`:
+
+```text
+$ copiaecola ler "00020126410014br.gov.bcb.pix0119contato@loja.com.br520400005303986540549.905802BR5913Loja da Maria6009Sao Paulo62070503***6304B128"
+Tipo:      estático
+Chave:     contato@loja.com.br
+Nome:      Loja da Maria
+Cidade:    Sao Paulo
+Valor:     49.90
+Txid:      (nenhum)
+Uso único: não
+```
+
+Também funciona sem instalar o comando: `python -m copiaecola ...`.
 
 ## Regras que a biblioteca aplica
 

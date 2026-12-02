@@ -13,7 +13,17 @@ authors = [{ name = "clauwebmartins" }]
 requires-python = ">=3.10"
 keywords = ["pix", "brcode", "qrcode", "pagamento", "brasil", "emv", "cnpj", "cpf"]
 classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Environment :: Console",
+    "Typing :: Typed",
     "Operating System :: OS Independent",
     "Natural Language :: Portuguese (Brazilian)",
     "Topic :: Office/Business :: Financial",
@@ -28,6 +38,7 @@ copiaecola = "copiaecola.cli:main"
 [project.urls]
 Homepage = "https://github.com/clauwebmartins/copiaecola"
 Issues = "https://github.com/clauwebmartins/copiaecola/issues"
+Changelog = "https://github.com/clauwebmartins/copiaecola/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 where = ["src"]

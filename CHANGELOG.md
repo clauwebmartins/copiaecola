@@ -4,6 +4,14 @@ Todas as mudanças relevantes deste projeto ficam registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e o projeto usa [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Adicionado
+
+- Arquivo `py.typed`: editores e verificadores de tipo (mypy, Pyright) passam a usar as anotações da biblioteca.
+- README: badges de versão no PyPI e versões do Python, exemplo de saída do `copiaecola ler`.
+- Metadados do PyPI: versões do Python suportadas, status do projeto e link para o changelog.
+
 ## [0.2.0] - 2026-11-30
 
 ### Adicionado
